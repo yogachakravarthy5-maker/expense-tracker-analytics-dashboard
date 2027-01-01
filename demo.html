@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker - Demo Mode</title>
+  <link rel="stylesheet" href="frontend/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .demo-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .demo-banner a {
+      color: #ffd700;
+      text-decoration: none;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="demo-banner">
+  🚀 DEMO MODE - Frontend Only | To run full app with backend: 
+  <a href="#setup">See Setup Instructions Below</a>
+</div>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">💰</div>
+    <div>
+      <h1>ExpenseTrack</h1>
+      <span>Finance Manager</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <button class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">📊</span> Dashboard
+    </button>
+    <button class="nav-item" data-page="transactions">
+      <span class="nav-icon">📋</span> Transactions
+    </button>
+    <button class="nav-item" data-page="budget">
+      <span class="nav-icon">🎯</span> Budget
+    </button>
+    <button class="nav-item" data-page="analytics">
+      <span class="nav-icon">📈</span> Analytics
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span id="dbStatus">🟡 Demo Mode</span>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p id="pageSubtitle">Overview of your finances (Demo)</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" id="addExpenseBtn">
+        ＋ Add Transaction
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <div class="page-content">
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div class="page active" id="page-dashboard">
+
+      <div class="month-picker-wrap">
+        <label>Month:</label>
+        <input type="month" id="dashboardMonth" />
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-grid">
+        <div class="summary-card card-income">
+          <div class="card-icon">💵</div>
+          <div class="card-body">
+            <div class="card-label">Total Income</div>
+            <div class="card-value" id="totalIncome">$6,350.00</div>
+            <div class="card-sub" id="incomeCount">3 transactions</div>
+          </div>
+        </div>
+        <div class="summary-card card-expense">
+          <div class="card-icon">💸</div>
+          <div class="card-body">
+            <div class="card-label">Total Expenses</div>
+            <div class="card-value" id="totalExpenses">$2,156.50</div>
+            <div class="card-sub" id="expenseCount">12 transactions</div>
+          </div>
+        </div>
+        <div class="summary-card card-balance positive" id="balanceCard">
+          <div class="card-icon" id="balanceIcon">📈</div>
+          <div class="card-body">
+            <div class="card-label">Net Balance</div>
+            <div class="card-value" id="netBalance">$4,193.50</div>
+            <div class="card-sub" id="balanceSub">Income - Expenses</div>
+          </div>
+        </div>
+        <div class="summary-card card-transactions">
+          <div class="card-icon">🔢</div>
+          <div class="card-body">
+            <div class="card-label">Transactions</div>
+            <div class="card-value" id="txCount">15</div>
+            <div class="card-sub">This month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="two-col">
+        <!-- Trend Chart -->
+        <div class="card">
+          <div class="card-header">
+            <h3>6-Month Trend</h3>
+            <span class="card-header-sub">Income vs Expenses</span>
+          </div>
+          <div class="chart-wrap">
+            <div class="bar-chart" id="trendChart">
+              <div class="bar-group">
+                <div class="bar-cols">
+                  <div class="bar income-bar" style="height: 60%" data-tip="Income: $4,200"></div>
+                  <div class="bar expense-bar" style="height: 40%" data-tip="Expenses: $2,850"></div>
+                </div>
+                <div class="bar-label">Nov</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-cols">
+                  <div class="bar income-bar" style="height: 75%" data-tip="Income: $5,100"></div>
+                  <div class="bar expense-bar" style="height: 55%" data-tip="Expenses: $3,920"></div>
+                </div>
+                <div class="bar-label">Dec</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-cols">
+                  <div class="bar income-bar" style="height: 65%" data-tip="Income: $4,500"></div>
+                  <div class="bar expense-bar" style="height: 38%" data-tip="Expenses: $2,640"></div>
+                </div>
+                <div class="bar-label">Jan</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-cols">
+                  <div class="bar income-bar" style="height: 70%" data-tip="Income: $4,800"></div>
+                  <div class="bar expense-bar" style="height: 45%" data-tip="Expenses: $3,180"></div>
+                </div>
+                <div class="bar-label">Feb</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-cols">
+                  <div class="bar income-bar" style="height: 65%" data-tip="Income: $4,500"></div>
+                  <div class="bar expense-bar" style="height: 42%" data-tip="Expenses: $2,970"></div>
+                </div>
+                <div class="bar-label">Mar</div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-cols">
+                  <div class="bar income-bar" style="height: 100%" data-tip="Income: $6,350"></div>
+                  <div class="bar expense-bar" style="height: 32%" data-tip="Expenses: $2,157"></div>
+                </div>
+                <div class="bar-label">Apr</div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background:var(--success)"></span>Income</span>
+              <span><span class="legend-dot" style="background:var(--danger)"></span>Expenses</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Category Breakdown</h3>
+            <span class="card-header-sub">Expenses by category</span>
+          </div>
+          <ul class="category-list" id="categoryBreakdown">
+            <li class="category-item">
+              <div class="cat-dot" style="background: #6366f1"></div>
+              <span class="cat-name">Housing</span>
+              <span class="cat-amount">$1,200</span>
+              <span class="cat-pct">(55.6%)</span>
+            </li>
+            <li class="category-item">
+              <div class="cat-dot" style="background: #f59e0b"></div>
+              <span class="cat-name">Food</span>
+              <span class="cat-amount">$384.50</span>
+              <span class="cat-pct">(17.8%)</span>
+            </li>
+            <li class="category-item">
+              <div class="cat-dot" style="background: #ec4899"></div>
+              <span class="cat-name">Shopping</span>
+              <span class="cat-amount">$215</span>
+              <span class="cat-pct">(10.0%)</span>
+            </li>
+            <li class="category-item">
+              <div class="cat-dot" style="background: #ef4444"></div>
+              <span class="cat-name">Health</span>
+              <span class="cat-amount">$120</span>
+              <span class="cat-pct">(5.6%)</span>
+            </li>
+            <li class="category-item">
+              <div class="cat-dot" style="background: #10b981"></div>
+              <span class="cat-name">Transport</span>
+              <span class="cat-amount">$115</span>
+              <span class="cat-pct">(5.3%)</span>
+            </li>
+            <li class="category-item">
+              <div class="cat-dot" style="background: #3b82f6"></div>
+              <span class="cat-name">Utilities</span>
+              <span class="cat-amount">$94</span>
+              <span class="cat-pct">(4.4%)</span>
+            </li>
+            <li class="category-item">
+              <div class="cat-dot" style="background: #8b5cf6"></div>
+              <span class="cat-name">Entertainment</span>
+              <span class="cat-amount">$28</span>
+              <span class="cat-pct">(1.3%)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Recent Transactions</h3>
+          <button class="btn btn-outline btn-sm" data-page="transactions" id="viewAllBtn">View All</button>
+        </div>
+        <ul class="transaction-list" id="recentTransactions">
+          <li class="transaction-item">
+            <div class="tx-icon" style="background: #10b98120; color: #10b981">💼</div>
+            <div class="tx-info">
+              <div class="tx-title">Monthly Salary</div>
+              <div class="tx-meta">Salary • Apr 22, 2026</div>
+            </div>
+            <div class="tx-amount income">+$5,200.00</div>
+          </li>
+          <li class="transaction-item">
+            <div class="tx-icon" style="background: #6366f120; color: #6366f1">🏠</div>
+            <div class="tx-info">
+              <div class="tx-title">Rent Payment</div>
+              <div class="tx-meta">Housing • Apr 21, 2026</div>
+            </div>
+            <div class="tx-amount expense">-$1,200.00</div>
+          </li>
+          <li class="transaction-item">
+            <div class="tx-icon" style="background: #f59e0b20; color: #f59e0b">🍽️</div>
+            <div class="tx-info">
+              <div class="tx-title">Grocery Store</div>
+              <div class="tx-meta">Food • Apr 20, 2026</div>
+            </div>
+            <div class="tx-amount expense">-$142.00</div>
+          </li>
+          <li class="transaction-item">
+            <div class="tx-icon" style="background: #6366f120; color: #6366f1">💻</div>
+            <div class="tx-info">
+              <div class="tx-title">Freelance Project</div>
+              <div class="tx-meta">Income • Apr 12, 2026</div>
+            </div>
+            <div class="tx-amount income">+$800.00</div>
+          </li>
+          <li class="transaction-item">
+            <div class="tx-icon" style="background: #10b98120; color: #10b981">💰</div>
+            <div class="tx-info">
+              <div class="tx-title">Investment Dividend</div>
+              <div class="tx-meta">Investment • Apr 10, 2026</div>
+            </div>
+            <div class="tx-amount income">+$350.00</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Setup Instructions -->
+    <div class="page" id="page-setup" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <h3>🚀 Setup Instructions</h3>
+        </div>
+        <div class="card-body-pad">
+          <h4>To run the full application with backend:</h4>
+          <ol style="margin: 16px 0; padding-left: 20px;">
+            <li><strong>Install Node.js:</strong> Download from <a href="https://nodejs.org/" target="_blank">nodejs.org</a></li>
+            <li><strong>Install MongoDB:</strong> Local installation or MongoDB Atlas</li>
+            <li><strong>Open terminal in project folder</strong></li>
+            <li><strong>Run:</strong> <code>npm install</code></li>
+            <li><strong>Start:</strong> <code>npm start</code></li>
+            <li><strong>Open:</strong> <code>http://localhost:5000</code></li>
+          </ol>
+          
+          <h4>Features in full version:</h4>
+          <ul style="margin: 16px 0; padding-left: 20px;">
+            <li>✅ Add/Edit/Delete transactions</li>
+            <li>✅ Budget management with alerts</li>
+            <li>✅ Real-time analytics</li>
+            <li>✅ Advanced filtering & search</li>
+            <li>✅ Data persistence in MongoDB</li>
+            <li>✅ RESTful API backend</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other pages (transactions, budget, analytics) would be here -->
+    <div class="page" id="page-transactions">
+      <div class="card">
+        <div class="card-header">
+          <h3>Transactions</h3>
+          <p class="text-muted">Install Node.js and run the full app to manage transactions</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-budget">
+      <div class="card">
+        <div class="card-header">
+          <h3>Budget Management</h3>
+          <p class="text-muted">Install Node.js and run the full app to set budgets</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-analytics">
+      <div class="card">
+        <div class="card-header">
+          <h3>Analytics</h3>
+          <p class="text-muted">Install Node.js and run the full app for detailed analytics</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /main -->
+
+<script>
+// Simple demo navigation
+document.addEventListener('DOMContentLoaded', () => {
+  // Set current month
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  document.getElementById('dashboardMonth').value = currentMonth;
+
+  // Navigation
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      const page = e.target.dataset.page;
+      
+      // Update nav
+      document.querySelectorAll('.nav-item').forEach(nav => {
+        nav.classList.toggle('active', nav.dataset.page === page);
+      });
+
+      // Update pages
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.toggle('active', p.id === `page-${page}`);
+      });
+
+      // Update title
+      const titles = {
+        dashboard: { title: 'Dashboard', sub: 'Overview of your finances (Demo)' },
+        transactions: { title: 'Transactions', sub: 'Manage your income and expenses' },
+        budget: { title: 'Budget', sub: 'Set and track spending limits' },
+        analytics: { title: 'Analytics', sub: 'Detailed financial insights' }
+      };
+
+      const pageInfo = titles[page] || titles.dashboard;
+      document.getElementById('pageTitle').textContent = pageInfo.title;
+      document.getElementById('pageSubtitle').textContent = pageInfo.sub;
+    });
+  });
+
+  // Mobile menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('open');
+  });
+
+  document.getElementById('sidebarOverlay').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  });
+
+  // Demo add button
+  document.getElementById('addExpenseBtn').addEventListener('click', () => {
+    alert('🚀 This is demo mode!\n\nTo add transactions, install Node.js and run the full application:\n\n1. npm install\n2. npm start\n3. Open http://localhost:5000');
+  });
+
+  // View all button
+  document.getElementById('viewAllBtn').addEventListener('click', () => {
+    document.querySelector('[data-page="transactions"]').click();
+  });
+});
+</script>
+
+<div id="setup" style="background: #f8fafc; padding: 40px 20px; margin-top: 40px; text-align: center;">
+  <h2>🚀 Ready to Run the Full Application?</h2>
+  <p style="margin: 16px 0; color: #64748b;">This is just a demo of the frontend. The complete app includes backend API, database, and full functionality.</p>
+  
+  <div style="background: white; border-radius: 12px; padding: 24px; margin: 20px auto; max-width: 600px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+    <h3>Quick Setup (3 steps):</h3>
+    <ol style="text-align: left; margin: 16px 0; padding-left: 20px;">
+      <li><strong>Install Node.js:</strong> <a href="https://nodejs.org/" target="_blank">Download here</a></li>
+      <li><strong>Run in terminal:</strong> <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">npm install && npm start</code></li>
+      <li><strong>Open:</strong> <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">http://localhost:5000</code></li>
+    </ol>
+  </div>
+  
+  <p style="font-size: 14px; color: #64748b;">Full features: CRUD operations, budget tracking, analytics, MongoDB integration, and more!</p>
+</div>
+
+</body>
+</html>
